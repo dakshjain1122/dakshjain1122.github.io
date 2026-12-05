@@ -331,8 +331,33 @@
     .hero-cta-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.85rem;
-      margin-bottom: 2.6rem;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .btn-link-compact {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      min-height: 44px;
+      padding: 0.35rem 0.15rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--navy);
+      border-bottom: 1.5px solid var(--border-strong);
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-link-compact:hover {
+      color: var(--bronze);
+      border-bottom-color: var(--bronze);
+      transform: translateY(-1px);
     }
 
     .btn {
@@ -565,6 +590,121 @@
       justify-self: end;
     }
 
+    /* --- FLAGSHIP SPOTLIGHT --- */
+    .flagship-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+    }
+
+    .flagship-meta-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) auto;
+      gap: 1.5rem;
+      align-items: center;
+      padding: 1.5rem 1.75rem;
+      background: var(--ivory-card);
+      border: 1px solid var(--border-strong);
+    }
+
+    .flagship-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .flow-step {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      padding: 0.28rem 0.62rem;
+      background: var(--ivory);
+      border: 1px solid var(--border-strong);
+      color: var(--navy);
+    }
+
+    .flow-arrow {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--bronze);
+    }
+
+    .flagship-summary {
+      font-size: 0.94rem;
+      color: var(--navy-soft);
+      line-height: 1.7;
+    }
+
+    .flagship-summary strong {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .flagship-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: flex-end;
+    }
+
+    .flagship-screens {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+    }
+
+    .screen-layer-wrap {
+      position: relative;
+      padding: 0 8px 8px 0;
+    }
+
+    .screen-layer-back {
+      position: absolute;
+      inset: 9px 0 0 9px;
+      background: var(--ivory);
+      border: 1px solid var(--border-strong);
+      z-index: 0;
+    }
+
+    .screen-card {
+      position: relative;
+      z-index: 1;
+      background: #0d0d12;
+      border: 1px solid var(--navy);
+      overflow: hidden;
+      box-shadow: var(--shadow-editorial);
+    }
+
+    .screen-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.72rem 1rem;
+      background: var(--navy);
+      color: var(--ivory);
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .screen-tag {
+      color: #d6c5a9;
+      white-space: nowrap;
+    }
+
+    .screen-card img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
     /* --- ABOUT --- */
     .about-grid {
       display: grid;
@@ -766,7 +906,7 @@
     .project-layer-back {
       position: absolute;
       inset: 8px 0 0 8px;
-      background: var(--ivory);
+      background: var(--ivory-soft);
       border: 1px solid var(--border-strong);
       transition: transform 0.3s ease, background 0.3s ease;
       z-index: 0;
@@ -1224,10 +1364,15 @@
       }
       .hero-grid,
       .section-header,
+      .flagship-meta-bar,
+      .flagship-screens,
       .about-grid,
       .credentials-grid,
       .contact-grid {
         grid-template-columns: 1fr;
+      }
+      .flagship-actions {
+        justify-content: flex-start;
       }
       .section-lead {
         justify-self: start;
@@ -1249,36 +1394,76 @@
         padding-right: 1.25rem;
       }
       .hero {
-        padding: 6rem 0 3.5rem;
+        padding: 5.25rem 0 2.75rem;
+      }
+      .hero-grid {
+        gap: 1.85rem;
+      }
+      .eyebrow {
+        margin-bottom: 0.85rem;
+        font-size: 0.68rem;
+      }
+      .hero-title {
+        font-size: clamp(2.5rem, 11vw, 3.2rem);
+        margin-bottom: 0.85rem;
+      }
+      .hero-deck {
+        font-size: 1.08rem;
+        margin-bottom: 0.75rem;
+      }
+      .hero-copy {
+        font-size: 0.9rem;
+        line-height: 1.65;
+        margin-bottom: 1.25rem;
+      }
+      .hero-cta-group {
+        gap: 1rem;
+        margin-bottom: 1.4rem;
+      }
+      .hero-cta-group .btn {
+        width: auto;
+        min-height: 42px;
+        padding: 0.65rem 1.2rem;
       }
       section.editorial-section,
       .contact-section {
         padding: 3.75rem 0;
       }
       .hero-metrics {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
       .metric-cell {
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-        padding: 0.85rem 0;
+        border-right: 1px solid var(--border);
+        border-bottom: none;
+        padding: 0.65rem 0.5rem 0.65rem 0;
       }
       .metric-cell:not(:first-child) {
-        padding-left: 0;
+        padding-left: 0.6rem;
       }
       .metric-cell:last-child {
-        border-bottom: none;
+        border-right: none;
+      }
+      .metric-k {
+        font-size: 0.56rem;
+        letter-spacing: 0.08em;
+      }
+      .metric-v {
+        font-size: 0.88rem;
       }
       .projects-grid,
       .skills-matrix,
       .about-facts {
         grid-template-columns: 1fr;
       }
-      .hero-cta-group .btn {
-        width: 100%;
+      .screen-topbar {
+        font-size: 0.58rem;
+        padding: 0.6rem 0.75rem;
+      }
+      .flagship-meta-bar {
+        padding: 1.15rem;
       }
       .canvas-stage {
-        height: 260px;
+        height: 235px;
       }
       .visual-footer {
         grid-template-columns: 1fr;
@@ -1301,6 +1486,7 @@
       </a>
 
       <ul class="nav-links" id="desktop-nav">
+        <li><a href="#flagship">Flagship</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
@@ -1323,12 +1509,13 @@
 
     <div class="mobile-drawer" id="mobile-drawer">
       <ul>
-        <li><a href="#about"><span>About</span><span>01</span></a></li>
-        <li><a href="#skills"><span>Skills</span><span>02</span></a></li>
-        <li><a href="#projects"><span>Projects</span><span>03</span></a></li>
-        <li><a href="#experience"><span>Experience</span><span>04</span></a></li>
-        <li><a href="#credentials"><span>Credentials</span><span>05</span></a></li>
-        <li><a href="#contact"><span>Contact</span><span>06</span></a></li>
+        <li><a href="#flagship"><span>Flagship Agent</span><span>01</span></a></li>
+        <li><a href="#about"><span>About</span><span>02</span></a></li>
+        <li><a href="#skills"><span>Skills</span><span>03</span></a></li>
+        <li><a href="#projects"><span>Projects</span><span>04</span></a></li>
+        <li><a href="#experience"><span>Experience</span><span>05</span></a></li>
+        <li><a href="#credentials"><span>Credentials</span><span>06</span></a></li>
+        <li><a href="#contact"><span>Contact</span><span>07</span></a></li>
         <li>
           <a class="mobile-resume-btn" href="Daksh_Jain_Resume.pdf" target="_blank" rel="noopener noreferrer">
             View / Download Resume ↗
@@ -1354,17 +1541,16 @@
             </h1>
 
             <p class="hero-deck">
-              Engineering intelligent systems — from multi-agent LangGraph workflows and RAG pipelines to deep learning models and clean web applications.
+              I build AI tools that turn research questions into reports and long videos into summaries.
             </p>
 
             <p class="hero-copy">
-              Final-year B.Tech Computer Science student at Poornima University, Jaipur (CGPA 8.6) and AI/ML Intern alumnus at KVON Tech Consultancy Services. Focused on shipping practical, deployed machine learning and Generative AI tools.
+              Final-year CS builder at Poornima University crafting multi-agent LangGraph workflows, RAG pipelines, and deployed ML apps — built to run live in the browser, not sit in notebooks.
             </p>
 
             <div class="hero-cta-group">
               <a href="#projects" class="btn btn-primary">Explore Work</a>
-              <a href="Daksh_Jain_Resume.pdf" download="Daksh_Jain_Resume.pdf" class="btn btn-outline">Download Resume ↓</a>
-              <a href="#contact" class="btn btn-outline">Contact</a>
+              <a href="Daksh_Jain_Resume.pdf" download="Daksh_Jain_Resume.pdf" class="btn-link-compact">Download Resume ↓</a>
             </div>
 
             <div class="hero-metrics">
@@ -1404,12 +1590,74 @@
       </div>
     </section>
 
-    <!-- ABOUT -->
-    <section class="editorial-section alt-bg" id="about">
+    <!-- FLAGSHIP SPOTLIGHT -->
+    <section class="editorial-section alt-bg" id="flagship">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-index">01 — Profile</span>
+            <span class="section-index">01 — Flagship Build</span>
+            <h2 class="section-title">Multi-AI<br /><em>Research Agent.</em></h2>
+          </div>
+          <p class="section-lead">
+            A 4-stage LangGraph &amp; LangChain pipeline that takes any research question, searches the web, scrapes deep context, drafts a structured report, and critiques its own output.
+          </p>
+        </div>
+
+        <div class="flagship-shell">
+          <div class="flagship-meta-bar reveal">
+            <div>
+              <div class="flagship-flow" aria-label="4-stage agent pipeline">
+                <span class="flow-step">01 Search Agent</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-step">02 Reader Agent</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-step">03 Writer Chain</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-step">04 Critic Chain</span>
+              </div>
+              <p class="flagship-summary">
+                Live sample run for query <strong>“LLM agents 2025”</strong> — all 4 agents completed end-to-end, generating a multi-section report with <strong>15 cited sources</strong> and an automated <strong>8/10 Critic evaluation</strong>.
+              </p>
+            </div>
+            <div class="flagship-actions">
+              <a class="btn btn-primary" href="https://airesagent.streamlit.app/" target="_blank" rel="noopener noreferrer">Open Live App ↗</a>
+              <a class="btn btn-outline" href="https://github.com/dakshjain1122/ai_res_agent" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+            </div>
+          </div>
+
+          <div class="flagship-screens">
+            <div class="screen-layer-wrap reveal">
+              <div class="screen-layer-back" aria-hidden="true"></div>
+              <figure class="screen-card">
+                <div class="screen-topbar">
+                  <span>01 · Sample Query &amp; 4-Agent Pipeline</span>
+                  <span class="screen-tag">✓ 4/4 Done</span>
+                </div>
+                <img src="researchmind-pipeline.png" alt="ResearchMind Multi-AI Research Agent showing sample query LLM agents 2025 and all four completed pipeline stages" loading="lazy" />
+              </figure>
+            </div>
+
+            <div class="screen-layer-wrap reveal">
+              <div class="screen-layer-back" aria-hidden="true"></div>
+              <figure class="screen-card">
+                <div class="screen-topbar">
+                  <span>02 · Generated Research Report Output</span>
+                  <span class="screen-tag">Cited Report</span>
+                </div>
+                <img src="researchmind-report.png" alt="Generated Research Report output from ResearchMind for LLM Agents in 2025 showing Introduction and Key Findings" loading="lazy" />
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="editorial-section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">02 — Profile</span>
             <h2 class="section-title">Grounded Logic,<br /><em>Practical AI.</em></h2>
           </div>
           <p class="section-lead">
@@ -1464,11 +1712,11 @@
     </section>
 
     <!-- SKILLS -->
-    <section class="editorial-section" id="skills">
+    <section class="editorial-section alt-bg" id="skills">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-index">02 — Capabilities</span>
+            <span class="section-index">03 — Capabilities</span>
             <h2 class="section-title">Technical<br /><em>Stack.</em></h2>
           </div>
           <p class="section-lead">
@@ -1574,11 +1822,11 @@
     </section>
 
     <!-- PROJECTS -->
-    <section class="editorial-section alt-bg" id="projects">
+    <section class="editorial-section" id="projects">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-index">03 — Selected Work</span>
+            <span class="section-index">04 — Selected Work</span>
             <h2 class="section-title">Featured<br /><em>Projects.</em></h2>
           </div>
           <p class="section-lead">
@@ -1828,11 +2076,11 @@
     </section>
 
     <!-- EXPERIENCE & EDUCATION -->
-    <section class="editorial-section" id="experience">
+    <section class="editorial-section alt-bg" id="experience">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-index">04 — Background</span>
+            <span class="section-index">05 — Background</span>
             <h2 class="section-title">Experience &amp;<br /><em>Education.</em></h2>
           </div>
           <p class="section-lead">
@@ -1894,11 +2142,11 @@
     </section>
 
     <!-- ACHIEVEMENTS & CERTIFICATIONS -->
-    <section class="editorial-section alt-bg" id="credentials">
+    <section class="editorial-section" id="credentials">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-index">05 — Recognition</span>
+            <span class="section-index">06 — Recognition</span>
             <h2 class="section-title">Hackathons &amp;<br /><em>Certifications.</em></h2>
           </div>
           <p class="section-lead">
@@ -1951,7 +2199,7 @@
       <div class="container">
         <div class="contact-grid">
           <div class="reveal">
-            <span class="section-index">06 — Contact</span>
+            <span class="section-index">07 — Contact</span>
             <h2 class="section-title">Let's Build<br /><em>Something Meaningful.</em></h2>
             <p class="contact-desc">
               Open to AI/ML Engineer, Generative AI Developer, and Software Engineering internships or full-time graduate roles. Reach out directly via email, phone, or connect on GitHub and LinkedIn.
